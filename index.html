@@ -584,6 +584,53 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .toc button{border:0;background:none;text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;justify-content:space-between;gap:10px}
 .toc button[aria-current="true"]{color:var(--green);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Plan « Éternel, conduis-moi » */
+.cmcard{padding:0;overflow:hidden;flex-direction:row;gap:0;background:var(--espresso);color:var(--on-photo);box-shadow:none;position:relative;min-height:220px}
+.cmcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.cmcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72))}
+.cmin{position:relative;z-index:1;padding:20px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;width:100%}
+.cmcard .label{color:var(--mustard)}.cmcard p{color:rgba(255,255,255,.85)}.cmcard h3{font-family:var(--f-read);font-size:22px}
+.cmcard .bar{background:rgba(255,255,255,.2)}.cmcard .bar i{background:var(--mustard)}
+.cmcard .btn.ghost{background:rgba(255,255,255,.14);color:var(--on-photo);box-shadow:none}.cmcard .chip{background:rgba(255,255,255,.16);color:var(--on-photo)}
+.cmtf{align-self:flex-start;background:var(--mustard)!important;color:var(--espresso)!important}
+.cmtools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+@media (min-width:760px){.cmtools{grid-template-columns:repeat(4,1fr)}}
+.cmtools .bcard{gap:4px;padding:14px 16px;text-decoration:none}.cmtools b{font-size:15px;font-weight:600}.cmtools small{font-size:12.5px;color:var(--ink-2)}
+.cmmonths{display:grid;gap:10px;margin:18px 0 34px;max-width:760px}
+.cmmonth{background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:4px 12px}
+.cmmonth summary{list-style:none;display:flex;gap:12px;align-items:center;padding:10px 2px;cursor:pointer}.cmmonth summary::-webkit-details-marker{display:none}
+.cmm-n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--rust);color:var(--on-photo);font-weight:700;flex:none}
+.cmm-t{display:flex;flex-direction:column;min-width:0}.cmm-t b{font-weight:600}.cmm-t small{font-size:12.5px;color:var(--ink-2)}
+.cmobj{font-size:14px;color:var(--ink-2);margin:2px 0 0}
+.cmmonth .days{margin:10px 0 12px}
+.cml{border:0;background:none;text-align:left;padding:0;flex:1;font:inherit;color:inherit;display:flex;flex-direction:column;cursor:pointer}
+.cmdot{display:inline-block;font-size:11.5px;font-weight:600;color:var(--rust)}
+.study{max-width:760px;padding-bottom:40px}
+.sthead{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.stdate{display:flex;align-items:center;gap:10px;margin-top:6px}.stdate b{font-family:var(--f-read);font-size:46px;line-height:.85;color:var(--rust);font-weight:400}.stdate span{font-size:13px;color:var(--ink-2);line-height:1.35;text-transform:capitalize}
+.sttf{display:block;border:0;width:100%;text-align:left;margin:16px 0 0;background:var(--rust);color:var(--on-photo);border-radius:14px;padding:10px 14px;font-size:14px}
+.sttitle{font-family:var(--f-read);font-weight:500;font-size:28px;line-height:1.15;margin:18px 0 10px}
+.stread{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14.5px;padding:10px 0;border-block:1px solid var(--line)}.stread .acts{display:flex;gap:8px}
+.stverse{font-family:var(--f-read);font-style:italic;font-size:20px;line-height:1.5;margin:20px 0;padding-left:16px;border-left:3px solid var(--rust)}
+.stverse cite{display:block;font-style:normal;font-family:var(--f-ui);font-size:13px;font-weight:600;color:var(--rust);margin-top:6px}
+.stmot{float:right;width:44%;max-width:210px;margin:0 0 12px 16px;background:var(--surface);border-radius:16px;padding:12px;text-align:center;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:2px}
+.stmot .he{font-size:30px;color:var(--rust);direction:rtl}.stmot .gr{font-size:21px;color:var(--rust)}.stmot b{font-style:italic;font-weight:600}.stmot small{font-size:12px;color:var(--ink-2)}
+.stbody p{font-family:var(--f-read);font-size:18px;line-height:1.7}
+.stkey{clear:both;font-family:var(--f-read);font-style:italic;font-size:19px;text-align:center;color:var(--rust);background:var(--surface);border-radius:16px;padding:14px 18px;margin:20px 0}
+.stgrid{display:grid;gap:12px}@media (min-width:640px){.stgrid{grid-template-columns:1fr 1fr}.stgrid .cmq{grid-column:1/-1}}
+.cmsec{background:var(--surface);border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line)}.cmsec h4{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--rust);margin-bottom:6px}.cmsec p{font-size:15.5px;line-height:1.55}.cmsec.cmq p{font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+.stacts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.stnav{display:flex;justify-content:space-between;gap:8px}
+.cmguide{font-size:15.5px;line-height:1.6}.cmguide h3{font-size:17px;margin:20px 0 6px}.cmguide ul{padding-left:18px;display:grid;gap:4px}
+.cmwarn{background:var(--surface);border-left:4px solid var(--mustard);border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14.5px;line-height:1.5}
+.cmeng{font-family:var(--f-read);font-size:19px;line-height:1.55;display:grid;gap:10px}.cmsign{color:var(--rust);font-style:italic;font-size:24px}
+.cmdates{list-style:none;padding:0!important}.cmdates button{border:0;background:var(--surface);width:100%;text-align:left;border-radius:12px;padding:9px 12px;display:flex;gap:10px;box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:14px}.cmdates b{min-width:120px;font-weight:600}
+.remcard{margin-top:6px}.remrow{display:flex;gap:12px;align-items:center;justify-content:space-between}.remrow span{display:flex;flex-direction:column}.remrow small{font-size:13px;color:var(--ink-2)}
+.remhours{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.switch{flex:none;width:50px;height:30px;border-radius:99px;border:0;background:var(--line);position:relative;transition:background .2s}.switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.switch[aria-checked="true"]{background:var(--green)}.switch[aria-checked="true"] i{left:23px}.switch[disabled]{opacity:.45}
+.remh{font-size:17px;margin:22px 0 8px}.remlist{list-style:none;padding:0;display:grid;gap:8px}.remlist li{display:flex;gap:12px;background:var(--surface);border-radius:14px;padding:10px 12px;box-shadow:inset 0 0 0 1px var(--line)}.remlist li>span{font-weight:700;color:var(--rust);min-width:38px}.remlist div{display:flex;flex-direction:column}.remlist small{font-size:13px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -693,6 +740,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="plans/rappels.js"></script>
 <script>
 "use strict";
 /* Speech engine: inside the Android app the phone's native voice (Capacitor TextToSpeech plugin), on the web the browser's voice.
@@ -912,8 +960,9 @@ async function startApp(session){
       const gid = await API.joinGroup(code);
       if (gid) { await loadAll(); S.view = {name:'group', id:gid}; toast(`Bienvenue dans « ${groupOf(gid)?.name || 'le groupe'} »`); }
       else toast("Ce code d'invitation ne correspond à aucun groupe."); }
+    const jour = +new URLSearchParams(location.search).get('jour'); if (jour >= 1 && jour <= 365) { cmLoad(); S.view = {name:'study', id:jour - 1}; }
     if (location.search) history.replaceState(null, '', location.pathname);
-    render(); startRealtime();
+    render(); startRealtime(); cmLoad(); if (CM.data) remSchedule();
   } catch(e){ fail(e, cached ? 'Hors ligne : vous voyez les données enregistrées sur cet appareil.' : undefined); if (!cached) render(); }
 }
 async function logout(){ stopTTS(); try { if (rtChan) { await sb.removeChannel(rtChan); rtChan = null; } await sb.auth.signOut(); } catch(e){}
@@ -1065,6 +1114,7 @@ function seqDays(chs, days){ const out = []; for (let d = 0; d < days; d++) { co
 const chList = (b0, b1) => { const out = []; for (let b = b0; b <= b1; b++) for (let c = 1; c <= BIBLE.index.books[b].c; c++) out.push({b, c, v1:null, v2:null}); return out; };
 let PLANS_CACHE = null;
 function plans(){
+  if (!CM.data) cmLoad();
   if (PLANS_CACHE || !BIBLE.index) return PLANS_CACHE || [];
   const jn = chList(42, 42), pr = chList(19, 19), ps = chList(18, 18), nt = chList(39, 65), all = chList(0, 65);
   return PLANS_CACHE = [
@@ -1074,7 +1124,7 @@ function plans(){
     {id:'psaumes30', name:'Les Psaumes en 30 jours', len:'30 jours', color:'teal', photo:'img/canape.jpg', desc:"Cinq psaumes par jour pour apprendre à prier avec la louange, la plainte et la confiance.", days:seqDays(ps, 30)},
     {id:'nt90', name:'Le Nouveau Testament', len:'90 jours', color:'rust', photo:'img/jeune.jpg', desc:"Les 260 chapitres du Nouveau Testament, environ trois par jour, en trois mois.", days:seqDays(nt, 90)},
     {id:'bible365', name:'La Bible en un an', len:'365 jours', color:'denim', photo:'img/bibliotheque.jpg', desc:"Toute la Bible dans l'ordre, environ trois à quatre chapitres par jour.", days:seqDays(all, 365)},
-  ];
+  ].concat(cmPlan() ? [cmPlan()] : []).sort((a, b) => (b.study ? 1 : 0) - (a.study ? 1 : 0));
 }
 const planOf = id => plans().find(p => p.id === id);
 function dayLabel(refs){
@@ -1088,6 +1138,171 @@ function planState(id){ return S.plans[id] || null; }
 function planNextDay(p){ const st = planState(p.id); if (!st) return 0; for (let d = 0; d < p.days.length; d++) if (!st.done.includes(d)) return d; return -1; }
 function votd(){ const d = new Date(); const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5); return VOTD[day % VOTD.length]; }
 
+/* ===== Plan « Éternel, conduis-moi » : 365 études datées, guides et relances ===== */
+const CM = {data:null, loading:null, id:'conduis2027'};
+const CM_MN = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
+const CM_JN = 'dimanche lundi mardi mercredi jeudi vendredi samedi'.split(' ');
+function cmLoad(){ if (CM.data || CM.loading) return CM.loading; CM.loading = fetch('plans/conduis-moi-2027.json').then(r => r.json()).then(d => { CM.data = d; PLANS_CACHE = null; if (['bible','plan','study','cguide','profile'].includes(S.view.name)) render(); remSchedule(); }).catch(() => { CM.loading = null; }); return CM.loading; }
+const cmDate = d => new Date(Date.UTC(2027, 0, 1 + d));
+const cmDateLabel = (d, long) => { const t = cmDate(d); return `${long ? CM_JN[t.getUTCDay()] + ' ' : ''}${t.getUTCDate() === 1 ? '1er' : t.getUTCDate()} ${CM_MN[t.getUTCMonth()]}`; };
+function cmToday(){ const t = new Date(); return RAPPELS.dayIndex(`${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`); }
+function cmCurrent(){ const c = cmToday(); if (c >= 0) return c; const p = planOf(CM.id); return p ? Math.max(0, planNextDay(p)) : 0; }
+function cmPlan(){ if (!CM.data) return null;
+  return {id:CM.id, name:'Éternel, conduis-moi', len:'365 jours · 2027', color:'rust', photo:'img/conduis.jpg', study:true,
+    desc:"Une étude par jour pour apprendre à faire confiance, discerner et obéir. Avec prière, action, temps de jeûne et de retraite.",
+    days:CM.data.jours.map(o => o.refs.map(parseRef).filter(Boolean))}; }
+const cmDone = d => { const st = planState(CM.id); return !!(st && st.done.includes(d)); };
+
+function cmTodayCard(){
+  if (!CM.data) return '';
+  const d = cmCurrent(), o = CM.data.jours[d], st = planState(CM.id), before = cmToday() < 0 && new Date() < new Date('2027-01-01T00:00:00');
+  const pc = st ? Math.round(st.done.length / 365 * 100) : 0;
+  return `<div class="bcard cmcard"><img src="img/conduis.jpg" alt=""><div class="cmin"><span class="label">Éternel, conduis-moi · ${before ? 'commence le 1er janvier' : 'jour ' + (d + 1) + '/365'}</span>
+    <h3>${esc(o.titre)}</h3><p>${esc(cmDateLabel(d, true))} · À lire : ${esc(o.lecture)}</p>
+    ${o.tf ? `<span class="chip cmtf">${esc(o.tf[0])} · ${esc(o.tf[1])}</span>` : ''}
+    ${st ? `<div class="bar"><i style="width:${pc}%"></i></div>` : ''}
+    <div class="acts"><button class="btn small" data-act="cm-day" data-d="${d}">${ic.book} Étude du jour</button>${st ? (cmDone(d) ? '<span class="chip">✓ Faite</span>' : `<button class="btn small ghost" data-act="cm-done" data-d="${d}">✓ Faite</button>`) : `<button class="btn small ghost" data-act="open-plan" data-id="${CM.id}">Voir le plan</button>`}</div></div></div>`;
+}
+
+function viewConduis(){
+  if (!CM.data) { cmLoad(); return `<div class="pad"><p class="empty" style="margin-top:24px">Chargement du plan…</p></div>`; }
+  const st = planState(CM.id), cur = cmCurrent(); const R = S.profile.rem || {};
+  const mois = CM.data.mois.map((m, i) => {
+    const days = CM.data.jours.map((o, d) => ({o, d})).filter(x => cmDate(x.d).getUTCMonth() === i);
+    const done = days.filter(x => cmDone(x.d)).length;
+    return `<details class="cmmonth"${cmDate(cur).getUTCMonth() === i ? ' open' : ''}><summary><span class="cmm-n num">${i + 1}</span><span class="cmm-t"><b>${CM_MN[i][0].toUpperCase() + CM_MN[i].slice(1)} · ${esc(m.theme)}</b><small>${esc(m.livre.titre)}, ${esc(m.livre.auteur)}${st ? ` · ${done}/${days.length} faites` : ''}</small></span></summary>
+      <p class="cmobj">${esc(m.titre)} ${esc(m.objectif)}</p>
+      <ol class="days">${days.map(({o, d}) => `<li class="${cmDone(d) ? 'done' : ''}${d === cur ? ' next' : ''}"><button class="dchk" data-act="${st ? 'plan-toggle' : 'plan-start'}" data-id="${CM.id}" data-d="${d}" aria-pressed="${cmDone(d)}" aria-label="Jour ${d + 1} fait">${cmDone(d) ? '✓' : ''}</button>
+        <button class="dl cml" data-act="cm-day" data-d="${d}"><b>${esc(cmDateLabel(d))}</b>${esc(o.titre)}${o.tf ? ` <span class="cmdot">${esc(o.tf[0])}</span>` : ''}</button></li>`).join('')}</ol></details>`; }).join('');
+  return `<div class="pad"><div class="pbanner"><img src="img/conduis.jpg" alt=""><button class="iconbtn pb-back" data-act="nav" data-v="bible" aria-label="Retour à la Bible">${ic.back}</button>
+    <div class="pb-in"><div><h1>Éternel, conduis-moi</h1><p>365 études pour 2027 · Proverbes 3:5-6</p></div>
+    <div class="acts">${st ? `<button class="btn" data-act="cm-day" data-d="${cur}">${ic.book} Étude du jour</button><button class="btn ghost" data-act="plan-stop" data-id="${CM.id}">${S._armStop === CM.id ? "Confirmer l'arrêt" : 'Arrêter le plan'}</button>` : `<button class="btn" data-act="plan-start" data-id="${CM.id}">Commencer le plan</button>`}</div></div></div>
+    <div class="cmtools">
+      <button class="bcard" data-act="cm-guide" data-v="relances"><span class="label">Relances</span><b>${R.on ? `Actives · ${R.daily}h${R.every2 ? ' et toutes les 2 h' : ''}` : 'Désactivées'}</b><small>Régler mes rappels</small></button>
+      <button class="bcard" data-act="cm-guide" data-v="jeune"><span class="label">Guides</span><b>Jeûne, retraite, prière</b><small>Avec les dates de l'année</small></button>
+      <button class="bcard" data-act="cm-guide" data-v="engagement"><span class="label">2027</span><b>Mon engagement</b><small>À relire le 1er janvier</small></button>
+      <a class="bcard" href="docs/eternel-conduis-moi-2027.pdf" target="_blank" rel="noopener"><span class="label">Livre</span><b>Le PDF complet</b><small>436 pages, format A5</small></a>
+    </div>
+    ${st ? `<p class="muted num" style="margin:16px 0 0">${st.done.length}/365 études faites</p>` : ''}
+    <div class="cmmonths">${mois}</div></div>`;
+}
+
+function viewStudy(d){
+  if (!CM.data) { cmLoad(); return `<div class="pad"><p class="empty" style="margin-top:24px">Chargement…</p></div>`; }
+  d = Math.max(0, Math.min(364, +d || 0)); const o = CM.data.jours[d], m = CM.data.mois[cmDate(d).getUTCMonth()], st = planState(CM.id);
+  const sec = (t, x, cls = '') => `<section class="cmsec ${cls}"><h4>${t}</h4><p>${esc(x)}</p></section>`;
+  const g = o.tf ? ({'Jeûne':'jeune','Retraite':'retraite','Veillée':'priere'})[o.tf[0]] : '';
+  return `<div class="pad study"><div class="sthead"><button class="iconbtn" data-act="open-plan" data-id="${CM.id}" aria-label="Retour au plan">${ic.back}</button>
+      <div><span class="label">${esc(m.theme)} · jour ${d + 1}/365</span><div class="stdate"><b class="num">${cmDate(d).getUTCDate()}</b><span>${esc(CM_JN[cmDate(d).getUTCDay()])}<br>${CM_MN[cmDate(d).getUTCMonth()]} 2027</span></div></div></div>
+    ${o.tf ? `<button class="sttf" data-act="cm-guide" data-v="${g}"><b>${esc(o.tf[0])}</b> ${esc(o.tf[1])} · voir le guide</button>` : o.fete ? `<p class="sttf"><b>${esc(o.fete)}</b></p>` : ''}
+    <h1 class="sttitle">${esc(o.titre)}</h1>
+    <div class="stread"><span><b>À lire</b> ${esc(o.lecture)}</span><span class="acts">${o.refs.length ? `<button class="btn small" data-act="cm-read" data-d="${d}">${ic.book} Lire</button><button class="btn small ghost" data-act="cm-listen" data-d="${d}">${ic.play} Écouter</button>` : ''}</span></div>
+    <blockquote class="stverse">${esc(o.v)}<cite>${esc(o.vr)}</cite></blockquote>
+    ${o.mot ? `<aside class="stmot"><span class="${o.mot[3] === 'hébreu' ? 'he' : 'gr'}">${esc(o.mot[0])}</span><b>${esc(o.mot[1])}</b><small>${esc(o.mot[2])} · ${esc(o.mot[3])} · Strong ${esc(o.mot[4])}</small></aside>` : ''}
+    <div class="stbody"><p>${esc(o.etude)}</p></div>
+    <p class="stkey">${esc(o.a_retenir)}</p>
+    <div class="stgrid">${sec('Prière', o.priere)}${sec('Action', o.action)}${sec('Question', o.question, 'cmq')}</div>
+    <div class="acts stacts"><button class="btn" data-act="${st ? (cmDone(d) ? 'plan-toggle' : 'plan-done') : 'plan-start'}" data-id="${CM.id}" data-d="${d}">${cmDone(d) ? '✓ Étude faite' : 'Marquer comme faite'}</button>
+      <button class="btn ghost" data-act="med-start" data-ref="${esc(o.vr)}">Méditer en 6 temps</button><button class="btn ghost" data-act="cm-say" data-d="${d}">${ic.play} Écouter l'étude</button></div>
+    <div class="stnav">${d > 0 ? `<button class="btn ghost small" data-act="cm-day" data-d="${d - 1}">← ${esc(cmDateLabel(d - 1))}</button>` : '<span></span>'}${d < 364 ? `<button class="btn ghost small" data-act="cm-day" data-d="${d + 1}">${esc(cmDateLabel(d + 1))} →</button>` : ''}</div></div>`;
+}
+
+const CM_GUIDES = {
+  jeune:['Guide du jeûne', `<p>Le jeûne biblique dit à Dieu : j’ai davantage besoin de toi. Il ne force pas sa main. Ésaïe 58 le relie à la justice, et Jésus à la discrétion (Matthieu 6:16-18).</p>
+    <h3>La forme proposée</h3><p>Jusqu’à 18 h, avec de l’eau toute la journée, puis un repas léger. Tu peux aussi remplacer un seul repas par la prière, ou jeûner d’écrans et de paroles.</p>
+    <h3>Une journée de jeûne</h3><ul><li><b>La veille</b> : écris ton sujet et les textes choisis.</li><li><b>Le matin</b> : adoration, confession, étude du jour.</li><li><b>À l’heure du repas</b> : un psaume lu lentement, intercession.</li><li><b>L’après-midi</b> : dix minutes de silence, une personne à bénir.</li><li><b>18 h</b> : action de grâces, puis repas léger. Note ce que tu as reçu.</li></ul>
+    <h3>Les consécrations de trois jours</h3><p>Jour 1 : se présenter. Jour 2 : se laisser corriger. Jour 3 : s’offrir. Chaque soir, le jeûne se rompt par un repas.</p>
+    <div class="cmwarn"><b>Protéger sa santé.</b> Bois de l’eau toute la journée. Ne jeûne pas de nourriture sans avis médical si tu es malade, diabétique, sous traitement, ou si tu as un passé difficile avec l’alimentation. Arrête et mange en cas de vertiges, de malaise, de confusion ou de palpitations. Dieu n’est pas déçu par un jeûne interrompu.</div>`],
+  retraite:['Guide de la retraite', `<p>Choisis un lieu calme, préviens tes proches, coupe le téléphone. Emporte ta Bible, un carnet et de l’eau.</p>
+    <h3>La demi-journée, 4 heures</h3><ul><li><b>0 h 00</b> : silence et louange.</li><li><b>0 h 30</b> : le passage du jour, lu trois fois à voix haute.</li><li><b>1 h 15</b> : marche et prière, sans musique.</li><li><b>1 h 45</b> : relecture des études du mois.</li><li><b>2 h 30</b> : bilan, confession, remerciement, décision.</li><li><b>3 h 15</b> : intercession pour la famille, l’Église, le travail, le pays.</li><li><b>3 h 45</b> : une phrase à emporter.</li></ul>
+    <h3>La retraite annuelle, le 11 décembre</h3><p>Le matin, relire les douze mois. À midi, un repas simple et une marche. L’après-midi, ton engagement, ta règle de vie pour 2028 et ton offrande. En fin de journée, prière avec ton compagnon de route.</p>`],
+  priere:['Guide de la prière', `<p>La prière imprimée chaque jour n’est qu’une première phrase. Continue avec tes mots.</p>
+    <h3>Le mercredi, 30 minutes</h3><ul><li><b>5 min</b> : adorer, à partir du texte du jour.</li><li><b>5 min</b> : confesser, puis recevoir le pardon.</li><li><b>5 min</b> : remercier pour trois choses précises.</li><li><b>10 min</b> : intercéder pour les tiens, l’Église, le travail, ceux qui souffrent.</li><li><b>5 min</b> : écouter en silence.</li></ul>
+    <h3>Les veillées, 2 heures</h3><p>Le 15 mai avec Actes 1 et 2, le 31 décembre avec le Psaume 103 et tes bilans. Louange, lecture, intercession et silence, par tranches de trente minutes.</p>
+    <h3>Examiner ce que l’on reçoit</h3><p>Est-ce conforme à l’Écriture ? Cela conduit-il à Christ ? Un croyant mûr le reconnaît-il ? Note la date, et ne te presse pas d’agir.</p>`],
+  engagement:['Mon engagement devant Dieu', `<div class="cmeng"><p>Seigneur, en cette année 2027, je veux apprendre à marcher avec Toi.</p><p>Je ne veux pas seulement Te chercher lorsque j’ai besoin d’une réponse. Je veux développer une communion profonde avec Toi.</p><p>Je veux apprendre à reconnaître Tes voies, à discerner Ta volonté et à soumettre mes décisions à Ta Parole.</p><p>Je veux grandir dans la confiance, l’obéissance, la patience et la maturité spirituelle.</p><p>Je ne veux pas construire une vie simplement réussie selon les critères des hommes. Je veux construire une vie qui Te glorifie.</p><p class="cmsign">Éternel, conduis-moi.</p></div>
+    <h3>Rester à l’écoute</h3><p>Ce programme est un tuteur, pas un maître. Tu peux rester plusieurs jours sur un texte, déplacer un jeûne ou une retraite, changer d’action ou de livre selon ce que l’Esprit de Dieu te montre. Avant un grand changement, prie, vérifie avec l’Écriture, et parles-en à ton compagnon de route.</p>`],
+};
+function viewCGuide(k){
+  if (k === 'relances') return viewRelances();
+  const g = CM_GUIDES[k] || CM_GUIDES.jeune;
+  const dates = CM.data && ['jeune','retraite','priere'].includes(k) ? CM.data.jours.map((o, d) => ({o, d})).filter(x => x.o.tf && x.o.tf[0] === ({jeune:'Jeûne', retraite:'Retraite', priere:'Veillée'})[k]) : [];
+  return `<div class="pad study"><div class="sthead"><button class="iconbtn" data-act="open-plan" data-id="${CM.id}" aria-label="Retour au plan">${ic.back}</button><div><span class="label">Éternel, conduis-moi</span><h1 class="sttitle" style="margin:4px 0 0">${g[0]}</h1></div></div>
+    <div class="chips" style="margin:14px 0">${[['jeune','Jeûne'],['retraite','Retraite'],['priere','Prière'],['engagement','Engagement'],['relances','Relances']].map(([v, l]) => `<button data-act="cm-guide" data-v="${v}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>
+    <div class="cmguide">${g[1]}${dates.length ? `<h3>Les dates proposées en 2027</h3><ul class="cmdates">${dates.map(x => `<li><button data-act="cm-day" data-d="${x.d}"><b>${esc(cmDateLabel(x.d, true))}</b>${esc(x.o.tf[1])}</button></li>`).join('')}</ul><p class="muted">Ces dates restent modifiables selon ce que l’Esprit de Dieu te dira, ta santé et tes responsabilités.</p>` : ''}</div></div>`;
+}
+
+/* ----- Relances : notifications locales dans l'app Android, notifications push sur iPhone et navigateur ----- */
+const VAPID_PUBLIC = 'BBEkUJ4qbr1qA4G6rRMqWxKjcFtXE9xZu94Vfjw_hzRxRhkWU8d_wDiwPVhuwGlFRTIOSx7k5QLwNpQipDLu6qw';
+const LN = (() => { try { return IS_APP && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications || null; } catch(e){ return null; } })();
+const remSet = () => Object.assign({}, RAPPELS.DEF, S.profile.rem || {});
+const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = (() => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch(e){ return false; } })();
+function remMode(){ if (LN) return 'app'; if ('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window) return IOS && !STANDALONE ? 'ios-install' : 'push'; if (IS_APP) return 'app-old'; return 'none'; }
+function viewRelances(){
+  const s = remSet(), mode = remMode(); const hours = []; for (let h = s.from; h <= s.to; h += 2) if (h !== s.daily) hours.push(h);
+  const ex = CM.data ? RAPPELS.forDay(CM.data.jours[cmCurrent()], cmCurrent(), s) : [];
+  const opt = (a, b, v) => Array.from({length:b - a + 1}, (_, i) => a + i).map(h => `<option value="${h}"${h === v ? ' selected' : ''}>${h} h</option>`).join('');
+  const note = mode === 'ios-install' ? `<div class="cmwarn"><b>Sur iPhone</b>, les relances ne fonctionnent que dans l’app installée : touche le bouton Partager de Safari, puis « Sur l’écran d’accueil ». Ouvre ensuite Lisons Ensemble depuis cette icône et reviens ici.</div>`
+    : mode === 'app-old' ? `<div class="cmwarn">Ta version de l’application Android ne gère pas encore les relances. Télécharge la nouvelle version depuis la page <a href="telecharger/">Télécharger</a>.</div>`
+    : mode === 'none' ? `<div class="cmwarn">Ce navigateur ne permet pas les notifications. Essaie avec Chrome, ou installe l’application.</div>` : '';
+  return `<div class="pad study"><div class="sthead"><button class="iconbtn" data-act="open-plan" data-id="${CM.id}" aria-label="Retour au plan">${ic.back}</button><div><span class="label">Éternel, conduis-moi</span><h1 class="sttitle" style="margin:4px 0 0">Relances</h1></div></div>
+    <div class="chips" style="margin:14px 0">${[['jeune','Jeûne'],['retraite','Retraite'],['priere','Prière'],['engagement','Engagement'],['relances','Relances']].map(([v, l]) => `<button data-act="cm-guide" data-v="${v}" aria-pressed="${v === 'relances'}">${l}</button>`).join('')}</div>
+    ${note}
+    <div class="card form remcard">
+      <div class="remrow"><span><b>Relances du plan</b><small>Une notification pour l’étude du jour, puis un rappel toutes les 2 heures.</small></span>
+        <button class="switch" role="switch" aria-checked="${!!s.on}" data-act="rem-toggle" ${['none','ios-install','app-old'].includes(mode) ? 'disabled' : ''}><i></i></button></div>
+      <label class="field"><span>Étude du jour, chaque matin à</span><select class="input" data-act-change="rem-daily">${opt(4, 10, s.daily)}</select></label>
+      <div class="remrow"><span><b>Toutes les 2 heures</b><small>Verset, phrase à retenir, prière, question, action, puis un dernier rappel le soir.</small></span>
+        <button class="switch" role="switch" aria-checked="${!!s.every2}" data-act="rem-every2"><i></i></button></div>
+      <div class="remhours"><label class="field"><span>De</span><select class="input" data-act-change="rem-from">${opt(6, 12, s.from)}</select></label><label class="field"><span>À</span><select class="input" data-act-change="rem-to">${opt(16, 22, s.to)}</select></label></div>
+      <p class="muted" style="font-size:13.5px">Aucune relance la nuit. Les relances commencent le 1er janvier 2027 et suivent la date du calendrier.</p>
+      <div><button class="btn small ghost" data-act="rem-test" ${['none','ios-install','app-old'].includes(mode) ? 'disabled' : ''}>Envoyer une relance d’essai</button></div>
+    </div>
+    <h3 class="remh">Ta journée de relances</h3>
+    <ol class="remlist">${ex.map(m => `<li><span class="num">${m.h} h</span><div><b>${esc(m.title)}</b><small>${esc(m.body)}</small></div></li>`).join('')}</ol></div>`;
+}
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+function remSave(){ save(); remSchedule(); }
+async function remEnable(on){
+  const s = remSet(); const mode = remMode();
+  if (!on) { S.profile.rem = {...s, on:false}; save(); await remSchedule(); toast('Relances désactivées'); return; }
+  try {
+    if (mode === 'app') { const p = await LN.requestPermissions(); if (p.display !== 'granted') { toast('Autorisez les notifications dans les réglages du téléphone'); return; } }
+    else if (mode === 'push') { const p = await Notification.requestPermission(); if (p !== 'granted') { toast('Autorisez les notifications pour Lisons Ensemble dans les réglages'); return; } }
+    else return;
+    S.profile.rem = {...s, on:true}; save(); await remSchedule(true); toast('Relances activées');
+  } catch(e){ fail(e, "Les relances n'ont pas pu être activées. Réessayez dans un instant."); }
+}
+// Programme les relances : 7 jours d'avance dans l'app Android, ou enregistre l'abonnement push sur le serveur.
+async function remSchedule(loud){
+  const s = remSet(); if (!CM.data) return;
+  if (LN) { try {
+      const pend = await LN.getPending(); const ids = (pend.notifications || []).map(n => ({id:n.id})).filter(n => n.id >= 27000 && n.id < 28000); if (ids.length) await LN.cancel({notifications:ids});
+      if (!s.on) return; const list = []; const now = new Date(); const st = planState(CM.id);
+      for (let k = 0; k < 8; k++) { const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k); const d = RAPPELS.dayIndex(`${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`); if (d < 0) continue;
+        RAPPELS.forDay(CM.data.jours[d], d, s).forEach((m, i) => { const at = new Date(t.getFullYear(), t.getMonth(), t.getDate(), m.h, 0, 0); if (at <= now) return; if (m.kind === 'bilan' && st && st.done.includes(d)) return;
+          list.push({id:27000 + k * 20 + i, title:m.title, body:m.body, largeBody:m.body, schedule:{at, allowWhileIdle:true}, extra:{d}, smallIcon:'ic_stat_icon_config_sample'}); }); }
+      list.forEach(n => delete n.smallIcon); if (list.length) await LN.schedule({notifications:list.slice(0, 60)});
+    } catch(e){ console.error(e); if (loud) toast("Les relances n'ont pas pu être programmées sur ce téléphone."); } return; }
+  if (remMode() !== 'push' || !sb || !ME) return;
+  try { const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+    if (!s.on) { if (sub) { await q(sb.from('le_push_subs').delete().eq('endpoint', sub.endpoint)).catch(() => {}); await sub.unsubscribe(); } return; }
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(VAPID_PUBLIC)});
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Africa/Lome';
+    await q(sb.from('le_push_subs').upsert({endpoint:sub.endpoint, user_id:ME, sub:sub.toJSON(), settings:{daily:s.daily, every2:s.every2, from:s.from, to:s.to}, tz, updated_at:new Date().toISOString()}, {onConflict:'endpoint'}));
+  } catch(e){ console.error(e); if (loud) toast("Les relances sont réglées sur ce téléphone, mais le serveur n'a pas pu les enregistrer. Réessayez plus tard."); }
+}
+async function remTest(){
+  const d = cmCurrent(); const m = CM.data ? RAPPELS.forDay(CM.data.jours[d], d, remSet())[0] : {title:'Lisons Ensemble', body:'Relance d’essai'};
+  try {
+    if (LN) { const p = await LN.requestPermissions(); if (p.display !== 'granted') return toast('Autorisez les notifications dans les réglages du téléphone'); await LN.schedule({notifications:[{id:27999, title:m.title, body:m.body, largeBody:m.body, schedule:{at:new Date(Date.now() + 3000)}, extra:{d}}]}); toast('La relance d’essai arrive dans 3 secondes'); return; }
+    if ((await Notification.requestPermission()) !== 'granted') return toast('Autorisez les notifications pour Lisons Ensemble');
+    const reg = await navigator.serviceWorker.ready; await reg.showNotification(m.title, {body:m.body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag:'essai', data:{url:`./?jour=${d + 1}`}}); toast('Relance d’essai envoyée');
+  } catch(e){ fail(e, 'La relance d’essai n’a pas pu être affichée.'); }
+}
+if (LN) { try { LN.addListener('localNotificationActionPerformed', ev => { const d = ev?.notification?.extra?.d; if (d != null) { cmLoad(); go('study', d); } }); } catch(e){} }
+
 /* Guided meditation: 6 simple steps */
 const MED_STEPS = [
   {k:'pose', t:'Se poser', d:"Prenez une minute de silence. Respirez calmement et demandez à Dieu de vous parler par sa Parole, comme le jeune Samuel : « Parle, car ton serviteur écoute. »", timer:60},
@@ -1100,13 +1315,13 @@ const MED_STEPS = [
 const BTABS = [['today',"Aujourd'hui"],['books','Livres'],['plans','Plans'],['themes','Thèmes'],['meditate','Méditer'],['journal','Journal']];
 function bibleTabs(){ return `<div class="chips btabs" role="tablist">${BTABS.map(([k, l]) => `<button data-act="btab" data-v="${k}" aria-pressed="${S.bibleTab === k}">${l}</button>`).join('')}</div>`; }
 function todayCards(compact){
-  const v = votd(); const active = plans().filter(p => planState(p.id));
+  const v = votd(); const active = plans().filter(p => planState(p.id) && !p.study);
   const planCards = active.map(p => { const d = planNextDay(p); const st = planState(p.id); const pc = Math.round(st.done.length / p.days.length * 100);
     return d < 0 ? `<div class="bcard c-${p.color}"><span class="label">${esc(p.name)}</span><h3>Plan terminé</h3><p>Bravo ! Vous avez lu les ${p.days.length} jours.</p></div>`
       : `<div class="bcard c-${p.color}"><span class="label">${esc(p.name)} · jour ${d + 1}/${p.days.length}</span><h3>${esc(dayLabel(p.days[d]))}</h3>
         <div class="bar"><i style="width:${pc}%"></i></div><p class="num">${pc} % du plan</p>
         <div class="acts"><button class="btn small" data-act="plan-read" data-id="${p.id}" data-d="${d}">${ic.book} Lire</button><button class="btn small ghost" data-act="plan-listen" data-id="${p.id}" data-d="${d}">${ic.play} Écouter</button><button class="btn small ghost" data-act="plan-done" data-id="${p.id}" data-d="${d}">✓ Lu</button></div></div>`; }).join('');
-  return `<div class="today${compact ? ' compact' : ''}">
+  return `${cmTodayCard()}<div class="today${compact ? ' compact' : ''}">
     <div class="bcard votd"><span class="label">Verset du jour</span><blockquote class="vtext" data-passage="${esc(v)}"></blockquote><p class="vref">${esc(v)}</p>
       <div class="acts"><button class="btn small" data-act="ref-read" data-ref="${esc(v)}">${ic.book} Lire le chapitre</button><button class="btn small ghost" data-act="med-start" data-ref="${esc(v)}">Méditer</button></div></div>
     ${planCards || `<div class="bcard c-denim"><span class="label">Plan de lecture</span><h3>Choisissez un plan</h3><p>Un rythme simple, jour après jour : l'Évangile de Jean en 21 jours, les Psaumes, la Bible en un an…</p><div class="acts"><button class="btn small" data-act="btab-go" data-v="plans">Voir les plans</button></div></div>`}
@@ -1141,6 +1356,7 @@ function viewBible(){
     ${bibleTabs()}<div class="bbody">${body}</div></div>`;
 }
 function viewPlan(id){
+  if (id === CM.id) return viewConduis();
   const p = planOf(id); if (!p) { S.view = {name:'bible'}; return viewBible(); }
   const st = planState(id); const next = planNextDay(p);
   return `<div class="pad"><div class="pbanner"><img src="${p.photo}" alt=""><button class="iconbtn pb-back" data-act="nav" data-v="bible" aria-label="Retour à la Bible">${ic.back}</button>
@@ -1185,7 +1401,7 @@ function chapterSheet(b){
 const NAV = [['bible','Bible',ic.bible],['home','Bibliothèque',ic.books],['groups','Groupes',ic.group],['notes','Notes',ic.note],['profile','Profil',ic.user]];
 function go(name, id){ S.view = {name, id}; render(); window.scrollTo(0,0); $('#main').scrollTop = 0; }
 function renderNav(){
-  const cur = S.view.name === 'book' ? 'home' : S.view.name === 'group' ? 'groups' : ['plan','theme','meditate'].includes(S.view.name) ? 'bible' : S.view.name;
+  const cur = S.view.name === 'book' ? 'home' : S.view.name === 'group' ? 'groups' : ['plan','theme','meditate','study','cguide'].includes(S.view.name) ? 'bible' : S.view.name;
   $('#tabbar').innerHTML = NAV.map(([v,l,i]) => `<button data-act="nav" data-v="${v}" ${cur===v?'aria-current="page"':''}>${i}<span>${l}</span></button>`).join('');
   $('#sidenav').innerHTML = NAV.slice(0,4).map(([v,l,i]) => `<button data-act="nav" data-v="${v}" ${cur===v?'aria-current="page"':''}><span class="dot">${i}</span>${l}</button>`).join('')
     + `<button data-act="nav" data-v="profile" ${cur==='profile'?'aria-current="page"':''}><span class="dot"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Réglages</button>`;
@@ -1198,7 +1414,7 @@ function renderNav(){
 function render(){
   renderNav();
   const v = S.view.name;
-  const html = v === 'bible' || (v === 'book' && S.view.id === 'bible') ? viewBible() : v === 'plan' ? viewPlan(S.view.id) : v === 'theme' ? viewTheme(S.view.id) : v === 'meditate' ? viewMeditate() : v === 'home' ? viewHome() : v === 'book' ? viewBook(S.view.id) : v === 'groups' ? viewGroups() : v === 'group' ? viewGroup(S.view.id) : v === 'notes' ? viewNotes() : viewProfile();
+  const html = v === 'bible' || (v === 'book' && S.view.id === 'bible') ? viewBible() : v === 'plan' ? viewPlan(S.view.id) : v === 'study' ? viewStudy(S.view.id) : v === 'cguide' ? viewCGuide(S.view.id) : v === 'theme' ? viewTheme(S.view.id) : v === 'meditate' ? viewMeditate() : v === 'home' ? viewHome() : v === 'book' ? viewBook(S.view.id) : v === 'groups' ? viewGroups() : v === 'group' ? viewGroup(S.view.id) : v === 'notes' ? viewNotes() : viewProfile();
   $('#view').innerHTML = html;
   if (v === 'profile') fillVoiceSelects();
   hydratePassages($('#view'));
@@ -1395,6 +1611,11 @@ function viewProfile(){
       <label class="field"><span>Essayer avec votre texte</span><textarea class="input" id="pf-sample" rows="3" data-act-input="sample">${esc(SAMPLE_SPEECH)}</textarea></label>
       <div class="field"><span>Ce que la voix prononce</span><p class="quote" id="pf-spoken" style="font-size:14px">${esc(speechText(SAMPLE_SPEECH))}</p></div>
       <div><button class="btn small" data-act="test-sample">${ic.play} Écouter l'exemple</button></div>
+    </div>
+    <div class="card form">
+      <span class="label">Relances · Éternel, conduis-moi</span>
+      <p class="muted" style="font-size:14px">${remSet().on ? `Actives : l’étude du jour à ${remSet().daily} h${remSet().every2 ? `, puis toutes les 2 heures de ${remSet().from} h à ${remSet().to} h` : ''}.` : 'Désactivées.'}</p>
+      <div><button class="btn small" data-act="cm-guide" data-v="relances">Régler les relances</button></div>
     </div>
     <div class="card form">
       <span class="label">Compte</span>
@@ -2179,11 +2400,19 @@ document.addEventListener('click', async e => {
     case 'bn-go': closeSheet(); gotoChapter(+el.dataset.g); break;
     case 'open-plan': S._armStop = null; go('plan', id); break;
     case 'open-theme': go('theme', id); break;
-    case 'plan-start': { const t = new Date(); S.plans[id] = {start:`${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`, done:[]}; save(); render(); toast('Plan commencé. Bonne lecture !'); API.plan(id).catch(e => fail(e)); break; }
+    case 'cm-day': cmLoad(); go('study', +el.dataset.d); break;
+    case 'cm-guide': cmLoad(); go('cguide', el.dataset.v); break;
+    case 'cm-done': { const d = +el.dataset.d; let st = S.plans[CM.id]; if (!st) { st = S.plans[CM.id] = {start:'2027-01-01', done:[]}; } if (!st.done.includes(d)) st.done.push(d); save(); render(); remSchedule(); toast(`Jour ${d + 1} : étude faite`); API.plan(CM.id).catch(e => fail(e)); break; }
+    case 'cm-read': case 'cm-listen': { const o = CM.data.jours[+el.dataset.d]; const refs = o.refs.map(parseRef).filter(Boolean); if (!refs.length) break; if (a === 'cm-listen' && TTS.ok) { try { SS.cancel(); SS.speak(new Utter(' ')); } catch(_){} } openRef(refs[0], {listen:a === 'cm-listen', until:refs.length > 1 ? refs[refs.length - 1] : null}); break; }
+    case 'cm-say': { const o = CM.data.jours[+el.dataset.d]; speakPassageText(`${o.titre}. ${o.etude} À retenir : ${o.a_retenir}`); break; }
+    case 'rem-toggle': await remEnable(!remSet().on); render(); break;
+    case 'rem-every2': S.profile.rem = {...remSet(), every2:!remSet().every2}; remSave(); render(); break;
+    case 'rem-test': remTest(); break;
+    case 'plan-start': { const t = new Date(); if (id === CM.id) { S.plans[id] = {start:'2027-01-01', done:[]}; save(); render(); toast('Plan commencé. Active les relances pour ne rien oublier.'); API.plan(id).catch(e => fail(e)); break; } S.plans[id] = {start:`${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`, done:[]}; save(); render(); toast('Plan commencé. Bonne lecture !'); API.plan(id).catch(e => fail(e)); break; }
     case 'plan-stop': if (S._armStop !== id) { S._armStop = id; render(); break; } S._armStop = null; delete S.plans[id]; save(); go('bible'); toast('Plan arrêté'); API.plan(id).catch(e => fail(e)); break;
     case 'plan-toggle': case 'plan-done': { const st = S.plans[id]; if (!st) break; const d = +el.dataset.d; const i = st.done.indexOf(d);
       if (a === 'plan-done' || i < 0) { if (i < 0) st.done.push(d); toast(`Jour ${d + 1} marqué comme lu`); } else st.done.splice(i, 1);
-      save(); render(); API.plan(id).catch(e => fail(e)); break; }
+      save(); render(); if (id === CM.id) remSchedule(); API.plan(id).catch(e => fail(e)); break; }
     case 'plan-read': case 'plan-listen': { const p = planOf(id); const refs = p.days[+el.dataset.d]; if (!refs || !refs.length) break;
       if (a === 'plan-listen' && TTS.ok) { try { SS.cancel(); SS.speak(new Utter(' ')); } catch(_){} }
       openRef(refs[0], {listen:a === 'plan-listen', until:refs[refs.length - 1]}); break; }
@@ -2304,6 +2533,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target; if (t.id === 'file-input') { const files = Array.from(t.files || []); t.value = ''; if (files.length) importFiles(files); return; }
   const a = t.dataset.actChange; if (!a) return;
+  if (/^rem-(daily|from|to)$/.test(a)) { S.profile.rem = {...remSet(), [a.slice(4)]:+t.value}; remSave(); render(); return; }
   if (a === 'vf') { S.profile.voiceF = t.value; save(); } if (a === 'vm') { S.profile.voiceM = t.value; save(); }
   if (a === 'gbook') { groupOf(t.dataset.id).bookId = t.value; save(); render(); API.groupBook(t.dataset.id, t.value).catch(e => fail(e)); }
 });

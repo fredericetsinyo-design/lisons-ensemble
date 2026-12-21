@@ -1,0 +1,39 @@
+# Relances du plan « Éternel, conduis-moi » pour iPhone et navigateurs (notifications push).
+# Secrets à ajouter : SUPABASE_SERVICE_KEY et VAPID_PRIVATE (Settings > Secrets and variables > Actions).
+name: Relances du plan
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+    inputs:
+      heure:
+        description: "Heure à simuler pour un essai (ex. 8). Laisser vide pour l'heure réelle."
+        required: false
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            plans
+            outils/rappels
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+        working-directory: outils/rappels
+      - name: Envoyer les relances de l'heure
+        working-directory: outils/rappels
+        env:
+          SUPABASE_URL: https://xclvxmnjwmvpwooowbdt.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          VAPID_PUBLIC: BBEkUJ4qbr1qA4G6rRMqWxKjcFtXE9xZu94Vfjw_hzRxRhkWU8d_wDiwPVhuwGlFRTIOSx7k5QLwNpQipDLu6qw
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          HEURE: ${{ github.event.inputs.heure }}
+        run: |
+          if [ -z "$SUPABASE_SERVICE_KEY" ] || [ -z "$VAPID_PRIVATE" ]; then echo "::warning::Secrets manquants : SUPABASE_SERVICE_KEY et VAPID_PRIVATE."; exit 0; fi
+          node envoyer.js
