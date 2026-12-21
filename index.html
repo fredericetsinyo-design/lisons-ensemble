@@ -631,6 +631,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .switch{flex:none;width:50px;height:30px;border-radius:99px;border:0;background:var(--line);position:relative;transition:background .2s}.switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
 .switch[aria-checked="true"]{background:var(--green)}.switch[aria-checked="true"] i{left:23px}.switch[disabled]{opacity:.45}
 .remh{font-size:17px;margin:22px 0 8px}.remlist{list-style:none;padding:0;display:grid;gap:8px}.remlist li{display:flex;gap:12px;background:var(--surface);border-radius:14px;padding:10px 12px;box-shadow:inset 0 0 0 1px var(--line)}.remlist li>span{font-weight:700;color:var(--rust);min-width:38px}.remlist div{display:flex;flex-direction:column}.remlist small{font-size:13px;color:var(--ink-2)}
+.af-forgot{border:0;background:none;color:var(--ink-2);font:inherit;font-size:14px;text-decoration:underline;align-self:center;padding:4px}
 </style>
 </head>
 <body>
@@ -654,6 +655,14 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
         <label class="field"><span>Mot de passe</span><input class="input" id="af-pass" type="password" autocomplete="current-password" required><small id="af-hint" hidden>8 caractères minimum.</small></label>
         <p class="af-msg" id="af-msg" hidden></p>
         <button class="btn" id="af-go" type="submit">Se connecter</button>
+        <button type="button" class="af-forgot" id="af-forgot" data-act="auth-forgot">Mot de passe oublié ?</button>
+      </form>
+      <form id="reset-form" class="form" novalidate hidden>
+        <p class="af-invite">Choisissez votre nouveau mot de passe.</p>
+        <label class="field"><span>Nouveau mot de passe</span><input class="input" id="rs-pass" type="password" autocomplete="new-password" required><small>8 caractères minimum.</small></label>
+        <label class="field"><span>Confirmer le mot de passe</span><input class="input" id="rs-pass2" type="password" autocomplete="new-password" required></label>
+        <p class="af-msg" id="rs-msg" hidden></p>
+        <button class="btn" id="rs-go" type="submit">Enregistrer et me connecter</button>
       </form>
     </div>
   </div>
@@ -2400,6 +2409,7 @@ document.addEventListener('click', async e => {
     case 'bn-go': closeSheet(); gotoChapter(+el.dataset.g); break;
     case 'open-plan': S._armStop = null; go('plan', id); break;
     case 'open-theme': go('theme', id); break;
+    case 'auth-forgot': forgotPassword(); break;
     case 'cm-day': cmLoad(); go('study', +el.dataset.d); break;
     case 'cm-guide': cmLoad(); go('cguide', el.dataset.v); break;
     case 'cm-done': { const d = +el.dataset.d; let st = S.plans[CM.id]; if (!st) { st = S.plans[CM.id] = {start:'2027-01-01', done:[]}; } if (!st.done.includes(d)) st.done.push(d); save(); render(); remSchedule(); toast(`Jour ${d + 1} : étude faite`); API.plan(CM.id).catch(e => fail(e)); break; }
@@ -2542,6 +2552,39 @@ $('#r-scroll').addEventListener('scroll', () => { if (!R.content) return; update
 document.addEventListener('dragover', e => { if ($('#reader').hidden) e.preventDefault(); });
 document.addEventListener('drop', e => { if (!$('#reader').hidden) return; e.preventDefault(); const files = Array.from(e.dataTransfer?.files || []); if (files.length) importFiles(files); });
 
+/* ----- Mot de passe oublié : lien reçu par e-mail, puis nouveau mot de passe ----- */
+let RECOVERY = false;
+async function forgotPassword(){
+  const email = $('#af-email').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { authMsg('Écrivez d’abord votre adresse e-mail dans le champ ci-dessus, puis touchez « Mot de passe oublié ? ».'); $('#af-email').focus(); return; }
+  const b = $('#af-forgot'); b.disabled = true;
+  try { const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname}); if (error) throw error;
+    authMsg(`Si un compte existe pour ${email}, un e-mail vient de partir. Ouvrez le lien qu’il contient sur cet appareil pour choisir un nouveau mot de passe. Pensez à regarder dans les spams.`, true); }
+  catch(e){ authMsg(/rate|seconds/i.test(e.message || '') ? 'Un e-mail vient déjà de partir. Patientez une minute avant de redemander.' : "L'e-mail n'a pas pu partir. Réessayez dans quelques minutes."); }
+  finally { setTimeout(() => b.disabled = false, 60000); }
+}
+function showReset(msg){ showAuth(); $('#auth-form').hidden = true; $('#reset-form').hidden = false; $$('.auth-card .seg').forEach(x => x.hidden = true); if (msg) { const m = $('#rs-msg'); m.textContent = msg; m.hidden = false; } }
+async function checkRecovery(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('error_code') || (h.get('error') && /recover|otp|access_denied/.test(location.hash))) { history.replaceState(null, '', location.pathname); return 'Ce lien a expiré ou a déjà servi. Touchez « Mot de passe oublié ? » pour en recevoir un nouveau.'; }
+  if (h.get('type') !== 'recovery' || !h.get('access_token')) return null;
+  RECOVERY = true; history.replaceState(null, '', location.pathname);
+  const {error} = await sb.auth.setSession({access_token:h.get('access_token'), refresh_token:h.get('refresh_token')});
+  if (error) { RECOVERY = false; return 'Ce lien a expiré ou a déjà servi. Touchez « Mot de passe oublié ? » pour en recevoir un nouveau.'; }
+  showReset(); return true;
+}
+$('#reset-form').addEventListener('submit', async e => {
+  e.preventDefault(); const p1 = $('#rs-pass').value, p2 = $('#rs-pass2').value, m = $('#rs-msg'); m.hidden = false;
+  if (p1.length < 8) { m.textContent = 'Choisissez un mot de passe d’au moins 8 caractères.'; return; }
+  if (p1 !== p2) { m.textContent = 'Les deux mots de passe ne sont pas identiques.'; return; }
+  $('#rs-go').disabled = true; m.textContent = 'Enregistrement…';
+  const {error} = await sb.auth.updateUser({password:p1});
+  $('#rs-go').disabled = false;
+  if (error) { m.textContent = /same|different/i.test(error.message) ? 'Choisissez un mot de passe différent de l’ancien.' : 'Le mot de passe n’a pas pu être changé. Redemandez un lien et réessayez.'; return; }
+  RECOVERY = false; $('#reset-form').hidden = true; $('#auth-form').hidden = false; $$('.auth-card .seg').forEach(x => x.hidden = false); $('#rs-pass').value = $('#rs-pass2').value = '';
+  const {data} = await sb.auth.getSession(); if (data.session) { startApp(data.session); toast('Mot de passe changé. Bienvenue !'); }
+});
+
 /* ================= boot ================= */
 $('#auth-form').addEventListener('submit', submitAuth);
 if (IS_APP) { const l = $('#dl-link'); if (l) l.hidden = true; }
@@ -2553,8 +2596,10 @@ if (IS_APP) { const l = $('#dl-link'); if (l) l.hidden = true; }
   const code = new URLSearchParams(location.search).get('code'); if (code) { try { sessionStorage.setItem('le-code', code.trim().toUpperCase()); } catch(e){} }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
   if (!sb) { showAuth("Le service n'a pas pu se charger. Vérifiez votre connexion Internet puis rechargez la page."); return; }
-  sb.auth.onAuthStateChange((ev, session) => { if (session && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) startApp(session); if (ev === 'SIGNED_OUT' && ME) { ME = null; showAuth(); } });
-  const {data} = await sb.auth.getSession(); if (data.session) startApp(data.session); else showAuth();
+  const rec = await checkRecovery();
+  sb.auth.onAuthStateChange((ev, session) => { if (RECOVERY) return; if (session && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) startApp(session); if (ev === 'SIGNED_OUT' && ME) { ME = null; showAuth(); } });
+  if (rec === true) return;
+  const {data} = await sb.auth.getSession(); if (data.session) startApp(data.session); else showAuth(typeof rec === 'string' ? rec : undefined);
 })();
 </script>
 
